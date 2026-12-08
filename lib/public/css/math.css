@@ -1,0 +1,5 @@
+/* KaTeX output inside rendered Markdown. */
+.md-math .katex { font-size: 1.1em; color: inherit; }
+.md-math-display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.md-math-display .katex-display { margin: 0.6em 0; }
+span.md-math-display { margin: 0.2em 0; }

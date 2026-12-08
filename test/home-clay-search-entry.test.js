@@ -359,9 +359,9 @@ test("global search is deterministic first and exposes an explicit branded Clay 
   assert.match(markup, /app\.js\?v=20260913-scheduled-tasks4/);
   var renderStart = markdown.indexOf("function repairUnparsedEmphasis(token)");
   var renderEnd = markdown.indexOf("\n\nexport function enhanceClaySessionLinks", renderStart);
-  var renderMarkdown = Function("marked", "DOMPurify",
+  var renderMarkdown = Function("marked", "DOMPurify", "setMathRendering",
     markdown.slice(renderStart, renderEnd).replace("export function", "function") + "\nreturn renderMarkdown;")(
-    require("marked").marked, { sanitize: function (html) { return html; } });
+    require("marked").marked, { sanitize: function (html) { return html; } }, function () { return false; });
   var adjacent = '**"내가 맞다고 느낄 때 무엇을 놓치고 있나?"**에 가까워 보여.';
   assert.match(renderMarkdown(adjacent), /<strong>&quot;내가 맞다고 느낄 때 무엇을 놓치고 있나\?&quot;<\/strong><wbr>에/);
   assert.match(renderMarkdown('`**code**suffix`'), /<code>\*\*code\*\*suffix<\/code>/);
